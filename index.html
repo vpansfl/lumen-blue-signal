@@ -66,9 +66,8 @@ nav.menu a{text-decoration:none;transition:color .2s}nav.menu a:hover,nav.menu a
 .hero{position:relative;min-height:calc(100svh - 90px);display:flex;align-items:flex-end;overflow:hidden}
 .hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1);transform:scale(1.08)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,15,.2) 0%,rgba(5,8,15,.35) 45%,var(--bg) 100%),linear-gradient(90deg,rgba(5,8,15,.85) 0%,rgba(5,8,15,.1) 70%)}
-.rain{position:absolute;inset:-20%;pointer-events:none;z-index:1;opacity:.35;background-image:repeating-linear-gradient(104deg,transparent 0 22px,rgba(200,235,255,.5) 22px 23px,transparent 23px 61px);background-size:61px 160px;animation:rain .55s linear infinite}
-.rain.heavy{opacity:.6}
-@keyframes rain{to{background-position:-40px 160px}}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0;transition:opacity 2s}
+#rain.on{opacity:1}
 .hero .in{position:relative;z-index:2;width:100%;padding:60px 0 56px}
 .kick{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 "Noto Sans KR";letter-spacing:.32em;color:var(--neon)}
 .kick:before{content:"";width:28px;height:1px;background:var(--neon)}
@@ -310,7 +309,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 120px;color:var(--muted);
 <main id="top">
 <section class="hero" style="padding:0">
   <video class="bg" id="heroBg" src="media/hero_loop.mp4" poster="media/kpop_teaser_thumb.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-  <div class="rain" id="rain"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
   <div class="in"><div class="wrap">
     <div class="kick rv">LUMEN · 3RD MINI ALBUM</div>
     <h1 class="rv d1" id="h-title"></h1>
@@ -649,6 +648,22 @@ setInterval(renderCountdown, 1000);
 
 /* ================= weather (Open-Meteo, no key) ================= */
 let WX = null;
+/* natural rain: only when it is actually raining in Seoul */
+let rainOn = false;
+function startRain() {
+  if (rainOn || matchMedia("(prefers-reduced-motion: reduce)").matches) return; rainOn = true;
+  const cv = document.getElementById("rain"), g = cv.getContext("2d"); let W, H, drops = [];
+  const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  const mk = (y) => { const z = Math.random(); return { x: Math.random() * (W + 200) - 100, y: y ?? Math.random() * H, len: 8 + z * 16, v: 6 + z * 10, a: .05 + z * .18, w: .6 + z * .6 }; };
+  fit(); addEventListener("resize", fit); for (let i = 0; i < Math.round(W * H / 9000); i++) drops.push(mk());
+  const wind = -1.2;
+  (function step() {
+    g.clearRect(0, 0, W, H); g.lineCap = "round";
+    for (const d of drops) { g.strokeStyle = "rgba(210,235,255," + d.a + ")"; g.lineWidth = d.w; g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.x + wind * d.len / d.v, d.y + d.len); g.stroke(); d.y += d.v; d.x += wind * .6; if (d.y > H) Object.assign(d, mk(-20)); }
+    if (scrollY < innerHeight) requestAnimationFrame(step); else setTimeout(() => requestAnimationFrame(step), 300);
+  })();
+  cv.classList.add("on");
+}
 function renderWeather() {
   const box = document.getElementById("wx").querySelector("div");
   if (WX === "fail") { box.innerHTML = "<b>—</b><small></small>"; box.querySelector("small").textContent = T("wx_fail"); return; }
@@ -657,7 +672,7 @@ function renderWeather() {
   box.innerHTML = "<b></b><small></small>";
   box.querySelector("b").textContent = Math.round(WX.temp) + "°C " + (rainy ? "☔" : WX.code <= 1 ? (WX.day ? "☀" : "☾") : "☁");
   box.querySelector("small").textContent = T(rainy ? "wx_rain" : "wx_clear");
-  document.getElementById("rain").classList.toggle("heavy", rainy);
+  if (rainy) startRain();
 }
 fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m,weather_code,is_day&timezone=Asia%2FSeoul")
   .then(r => r.json()).then(j => { WX = { temp: j.current.temperature_2m, code: j.current.weather_code, day: j.current.is_day }; renderWeather(); track("weather_context", { seoul_code: WX.code, seoul_temp: WX.temp }); })
