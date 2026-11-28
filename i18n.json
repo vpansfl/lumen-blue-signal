@@ -1,0 +1,583 @@
+{
+ "en": {
+  "demo": "Virtual Artist · Portfolio Demo Page — Actual notifications and pre-saves are disabled, and no personal data is collected.",
+  "nav_album": "Album",
+  "nav_members": "Members",
+  "nav_film": "Concept Film",
+  "nav_challenge": "8s Challenge",
+  "nav_lyric": "Lyric Card",
+  "nav_schedule": "Schedule",
+  "cta_short": "Get Notified",
+  "wx_loading": "Loading Seoul weather...",
+  "album_h": "Hesitating at the red light,<br>moving forward on the blue signal",
+  "album_lead": "3rd Mini Album ‘BLUE SIGNAL’ sings about the 3 seconds between stopping and starting. Morning commutes, rainy crosswalks, a line of chorus in your earphones — capturing that moment of ‘I can change too’ in signals we pass every day.",
+  "st_tracks": "Tracks",
+  "st_runtime": "Runtime",
+  "st_hook": "Chorus Point (sec)",
+  "st_members": "Members",
+  "tr1": "When the signal changes, I change too",
+  "tr2": "3 seconds of hesitation at the red light",
+  "tr3": "Distance under the same umbrella",
+  "tr4": "3 minutes before running late commute song",
+  "tr5": "Final signal sent to fans",
+  "mp_s": "What kind of mood are you in? Pick a track for your current moment.",
+  "mem_h": "Four Signals, Four Colors",
+  "mem_lead": "Each member represents a signal in this album. Tap a card to check out their signal.",
+  "mem_hint": "* Virtual Artist · Tap a card to reveal each member's signal",
+  "qz_h": "🚦 Which signal member matches you best?",
+  "qz_s": "3 questions, takes just 10 seconds.",
+  "film_h": "17 seconds of changing signals",
+  "film_lead": "A concept film made purely with light and rain sounds. Save it and watch it again on release day.",
+  "behind_h": "This choreography came from a traffic light",
+  "behind_p": "The 3 seconds of a blinking signal turned into three wrist flicks, switching positions between two reds and two blues to create the signal.",
+  "ch_h": "Learn it in just 8 seconds",
+  "ch_lead": "Set to mirror mode 0.5x speed → 1x speed. Tag a friend and film a duet for even more fun!",
+  "s1": "Blinking Signal",
+  "s2": "Fingertip Swing",
+  "s3": "Jump Turn",
+  "s4": "Blue Light Pose",
+  "copy_tag": "Copy Hashtag",
+  "ck_h": "✅ 'I got this' Check",
+  "ck_done": "🎉 All set! Now just film your 8 seconds.",
+  "how1": "Follow the tutorial in mirror mode to learn the 4 moves",
+  "how2": "Film along to the 8-second chorus section (TikTok · Reels · Shorts)",
+  "how3": "#BLUESIGNALChallenge with friend tags · duets · remixes welcome",
+  "ly_h": "The line that stuck with me",
+  "ly_lead": "Pick your favorite lyric line and signal color to create your own card, then save and share to your Story.",
+  "ly_pick": "Select Lyric",
+  "ly_color": "Signal Color",
+  "ly_save": "🖼 Save Card Image",
+  "ly_share": "Share",
+  "pl_h": "What are you looking forward to most during comeback week?",
+  "pl_lead": "Poll results will directly influence upcoming content planning. (Results revealed D-1)",
+  "sc_h": "A 3-week signal journey",
+  "sg_h": "Be the first when it drops",
+  "sg_lead": "Get notified, pre-save, and add to your calendar. The signal changes on March 7 at 6 PM KST.",
+  "sg_form_h": "Sign Up for Comeback Notification",
+  "sg_form_s": "Select your notifications. As a demo, actual alerts will not be sent and selections will not be saved.",
+  "op1": "Digital Stream & MV Release",
+  "op1s": "3.7 6PM KST instantly",
+  "op2": "Challenge & Events",
+  "op2s": "D-6 Choreography release & events",
+  "op3": "Comeback Live & Music Shows",
+  "op3s": "Showcase & first stage schedule",
+  "sg_btn": "Subscribe for Notifications",
+  "sg_done": "Subscribed (Demo)",
+  "sg_done_s": "See you on March 7 at 6 PM KST. Send a signal to your friends too!",
+  "share_btn": "Share Link",
+  "ps_h": "Pre-save & Calendar",
+  "ps_s": "Pre-save to add it directly to your library as soon as it drops. (Demo: Pre-save link placeholder)",
+  "cal_g": "Add to Google Calendar",
+  "cal_ics": "Calendar File (.ics)",
+  "ev_h": "Post your challenge & win tickets to the first stage!",
+  "ev_lead": "Upload a #BLUESIGNALChallenge video to enter to win showcase tickets and signed albums! (Fictional Event)",
+  "pz1": "Showcase Invitations (2 tickets per winner)",
+  "pz2": "Signed Album (All Members)",
+  "pz3": "Member Pick & Duet Reaction Video",
+  "tk_p": "Entry Period: D-6 ~ D+7 · Announcement: D+10 · Location: TBD<br>How to Enter: Upload challenge video + hashtag + public account",
+  "sh_h": "Send a signal to your friends",
+  "sh_lead": "Share the comeback news! Friends joining via link can dive straight into the 8s Challenge.",
+  "share_copy": "Copy Link",
+  "q1": "When is the release?",
+  "a1": "Friday, March 7 at 6 PM (KST), the track and music video will drop simultaneously.",
+  "q2": "Where can I stream it?",
+  "a2": "Available on Melon, Genie, Spotify, Apple Music, YouTube Music, FLO, and more. Pre-save to add it to your library the moment it drops!",
+  "q3": "Which part is the challenge section?",
+  "a3": "The 8-second chorus of the title track (1:02–1:10). Try learning it with the tutorial in mirror mode!",
+  "q4": "How will notifications be sent?",
+  "a4": "In a real service, notifications are sent to your chosen channel at release time. Since this page is a portfolio demo, no actual alerts are sent.",
+  "q5": "Can international fans access it?",
+  "a5": "Yes! You can switch languages to English or Japanese at the top right, and calendar events adjust to your local timezone.",
+  "q6": "Do you collect personal data?",
+  "a6": "No. We only track anonymous analytics (GA4, Amplitude) like visits and clicks. We do not collect names or contact information.",
+  "ft1": "LUMEN is a virtual artist. This page is an example for marketing portfolio purposes.",
+  "ft2": "Analytics & Experiments: Google Analytics 4 · Amplitude · A/B Testing",
+  "ft3": "Real-time Weather: Open-Meteo · Multilingual: Gemini API translation + human review",
+  "ex_h": "Just 8 seconds before you go! 🚦",
+  "ex_s": "Check out the tutorial once, and you'll be ready to follow along on release day.",
+  "ex_go": "Watch 8s Challenge",
+  "ex_close": "No thanks",
+  "abA_title": "LUMEN<br><em>‘BLUE SIGNAL’</em>",
+  "abA_sub": "Friday, March 7 at 6 PM KST — 3rd Mini Album Release. Be the first to catch the signal change.",
+  "abA_cta": "Get Comeback Alerts",
+  "abA_cta2": "▶ Watch Concept Film",
+  "abB_cta2": "🚦 Find your matching signal member",
+  "abB_title": "3 minutes on the commute,<br><em>the moment the signal changes</em>",
+  "abB_sub": "All you need is this chorus to get through the day. Try the 8s challenge first and get notified for the March 7 6PM release!",
+  "abB_cta": "8s Challenge + Get Release Alerts",
+  "qz": [
+   [
+    "On your commute in front of a traffic light, you...",
+    [
+     "Sprint across 🏃",
+     "Wait for the next signal 🧘",
+     "Listen to one more song 🎧"
+    ]
+   ],
+   [
+    "On a rainy day, you...",
+    [
+     "Walk without an umbrella 🌧",
+     "Take shelter in a cafe ☕",
+     "Play a playlist looking out the window 🎶"
+    ]
+   ],
+   [
+    "In the 8s challenge, your go-to part is?",
+    [
+     "Blink! Hand movements 👋",
+     "Jump turn 🌀",
+     "Ending pose 👉"
+    ]
+   ]
+  ],
+  "qz_res": "Your signal member is",
+  "qz_retry": "Try Again",
+  "qz_step": "Question",
+  "moods": [
+   [
+    "🚇 Morning Commute",
+    "09:27",
+    "3 mins before late, when your heart rate syncs with the BPM"
+   ],
+   [
+    "🌧 Rainy Day",
+    "Umbrella Theory",
+    "A song for that 30cm distance under the same umbrella"
+   ],
+   [
+    "🌙 Late Night Vibe",
+    "Crosswalk (Acoustic)",
+    "A final signal created with just one guitar and one voice"
+   ],
+   [
+    "🏃 Workout Time",
+    "BLUE SIGNAL",
+    "Guaranteed sweat if you do the 8s chorus choreo together"
+   ],
+   [
+    "😮‍💨 When Hesitating",
+    "Red Light, Wait",
+    "A song for those 3 seconds of 'Should I cross or not?'"
+   ]
+  ],
+  "lylines": [
+   "When the signal changes, I change too",
+   "Those 3 seconds in front of the red light are mine too",
+   "Under the same umbrella, a distance of 30cm",
+   "It's okay if you don't run today"
+  ],
+  "lycolors": [
+   [
+    "💙 Blue Signal",
+    "#4DD7FF"
+   ],
+   [
+    "❤️ Red Light",
+    "#FF4D5E"
+   ],
+   [
+    "💛 Yellow Light",
+    "#FFD84D"
+   ],
+   [
+    "💜 Walk Signal",
+    "#B48DE0"
+   ]
+  ],
+  "poll": [
+   [
+    "🎤",
+    "Comeback Showcase Live",
+    "Catch the first stage in real time"
+   ],
+   [
+    "🕺",
+    "Member Challenge Videos",
+    "Each of the 4 members' 8s"
+   ],
+   [
+    "🎬",
+    "MV Behind the Scenes",
+    "Rainy set stories"
+   ],
+   [
+    "📻",
+    "Commute Radio Live",
+    "8 AM morning commute companion"
+   ]
+  ],
+  "poll_thanks": "Voted! Results revealed D-1 🙌",
+  "toast_card": "Card image saved",
+  "toast_react": "Support sent!",
+  "toast_copied": "Link copied",
+  "toast_tag": "Hashtag copied",
+  "toast_plat": "Demo page — Placeholder for actual pre-save link",
+  "cd_days": "Days",
+  "cd_hrs": "Hours",
+  "cd_min": "Mins",
+  "cd_sec": "Secs",
+  "wx_rain": "It's raining in Seoul right now — A song made to listen on days like today",
+  "wx_clear": "Current Seoul weather — How about BLUE SIGNAL on your way home?",
+  "wx_fail": "Failed to load weather",
+  "dstamp_pre": "D-",
+  "dstamp_day": "D-DAY",
+  "dstamp_post": "OUT NOW",
+  "share_text": "LUMEN ‘BLUE SIGNAL’ 3.7 6PM — Join the 8s challenge #BLUESIGNALChallenge",
+  "sch": [
+   [
+    "D-14",
+    "2.21",
+    "Concept Film · Mood Shorts Release"
+   ],
+   [
+    "D-10",
+    "2.25",
+    "Relatable Shorts ‘3 Mins Commute’"
+   ],
+   [
+    "D-6",
+    "3.1",
+    "8s Challenge Choreography Pre-release"
+   ],
+   [
+    "D-DAY",
+    "3.7 6PM",
+    "Digital Stream · MV Release, Comeback Live"
+   ],
+   [
+    "D+1",
+    "3.8",
+    "Music Show First Stage · FanCam"
+   ],
+   [
+    "D+7",
+    "3.14",
+    "Behind the Scenes · Challenge Event Winners"
+   ]
+  ],
+  "mem": [
+   [
+    "SEA",
+    "Leader · Main Vocal",
+    "#4DD7FF",
+    "Blue Signal",
+    "I sang the first line in your commute earphones. The 3-second breath before the chorus is my part."
+   ],
+   [
+    "YUNA",
+    "Main Dancer",
+    "#FF4D5E",
+    "Red Light",
+    "I created the 'Blinking Signal' move for the 8s challenge. I wanted to show that pausing can be choreography too."
+   ],
+   [
+    "HARIN",
+    "Rapper",
+    "#FFD84D",
+    "Yellow Light",
+    "I wrote the rap about hesitation. Capturing that 'Should I cross or not' feeling at the fastest tempo."
+   ],
+   [
+    "IRO",
+    "Maknae · Sub Vocal",
+    "#B48DE0",
+    "Walk Signal",
+    "I sang the acoustic version of the last track 'Crosswalk'. It's my signal to our fans."
+   ]
+  ]
+ },
+ "ja": {
+  "demo": "架空アーティスト・ポートフォリオ用デモページ — 実際の通知・事前保存は機能せず、個人情報は収集しません",
+  "nav_album": "アルバム",
+  "nav_members": "メンバー",
+  "nav_film": "コンセプトフィルム",
+  "nav_challenge": "8秒チャレンジ",
+  "nav_lyric": "歌詞カード",
+  "nav_schedule": "スケジュール",
+  "cta_short": "通知を受け取る",
+  "wx_loading": "ソウルの天気を読み込み中",
+  "album_h": "赤信号の前で迷っていた心が<br>青信号で渡っていく物語",
+  "album_lead": "3rd Mini ‘BLUE SIGNAL’は立ち止まりと出発の間の3秒を歌います。通勤路、雨の横断歩道、イヤホンの中のサビ一行 — 毎日通り過ぎる信号から「私だって変われる」という瞬間を取り出しました。",
+  "st_tracks": "収録曲",
+  "st_runtime": "再生時間",
+  "st_hook": "サ비ダンス(秒)",
+  "st_members": "メンバー",
+  "tr1": "신호가 바뀌면, 나도 달라져",
+  "tr2": "빨간불 앞 3초의 망설임",
+  "tr3": "같은 우산 아래의 거리",
+  "tr4": "지각 3분 전의 출근길 송",
+  "tr5": "팬에게 보내는 마지막 신호",
+  "mp_s": "今はどんな瞬間ですか？状況にぴったりのトラックをおすすめします。",
+  "mem_h": "4つの信号、4つのカラー",
+  "mem_lead": "이번 앨범에서 멤버마다 신호 하나를 맡았습니다. 카드를 눌러 각자의 신호를 확인하세요.",
+  "mem_hint": "* 架空アーティスト · カードをタップするとメンバーの信号が見られます",
+  "qz_h": "🚦 あなたにぴったりの信号メンバーは？",
+  "qz_s": "質問3つ、10秒で診断！",
+  "film_h": "信号が変わる17秒",
+  "film_lead": "セ리프なし、光と雨音だけで描かれたコンセプトフィルム。保存して公開日に見返しましょう。",
+  "behind_h": "この振付、信号機から生まれた",
+  "behind_p": "青信号が点滅する3秒が手首の動作3回になり、赤2人・青2人で位置を入れ替えながら信号を作り出します。",
+  "ch_h": "たった8秒でマネできる",
+  "ch_lead": "ミラーモードで0.5倍速 → 1倍속。友達をタグ付けしてデュエットで撮るともっと楽しい！",
+  "s1": "信号チカチカ",
+  "s2": "指先スイング",
+  "s3": "ジャンプターン",
+  "s4": "青信号ポーズ",
+  "copy_tag": "ハッシュタグをコピー",
+  "ck_h": "✅ これできた！チェック",
+  "ck_done": "🎉 準備完了！あとは8秒撮影するだけ。",
+  "how1": "チュートリアルをミラーモードで練習して4つの動作をマスター",
+  "how2": "サビの8秒区間に合わせて撮影（TikTok・Reels・ShortsどこでもOK）",
+  "how3": "#BLUESIGNALChallenge と友達のタグ付け・デュエット・リミックス大歓迎",
+  "ly_h": "心に刺さった一行",
+  "ly_lead": "フレーズと信号のカラーを選んで自分だけのカードを作成し、保存してストーリーズに投稿してみましょう。",
+  "ly_pick": "フレーズを選ぶ",
+  "ly_color": "信号カラー",
+  "ly_save": "🖼 카드 이미지 저장",
+  "ly_share": "シェアする",
+  "pl_h": "カムバック期間中、一番見たいコンテンツは？",
+  "pl_lead": "投票結果は次のコンテンツ企画にそのまま反映されます。（結果は D-1 に公開）",
+  "sc_h": "3週間続く信号",
+  "sg_h": "公開の瞬間、いち早く",
+  "sg_lead": "通知を受け取り、事前保存（Pre-save）してカレンダーに登録しておきましょう。3月7日18시에 信号が変わります。",
+  "sg_form_h": "カムバック notification 事前登録",
+  "sg_form_s": "受け取りたい通知を選んでください。デモのため実際の通知は届かず、選択内容も保存されません。",
+  "op1": "音源・MV公開",
+  "op1s": "3.7 6PM 公開直後",
+  "op2": "チャレンジ・イベント",
+  "op2s": "D-6 振付公開、参加型イベント",
+  "op3": "カムバックライブ・音楽番組",
+  "op3s": "ショーケース・初ステージ日程",
+  "sg_btn": "通知を登録する",
+  "sg_done": "登録完了（デモ）",
+  "sg_done_s": "3月7日18時にお会いしましょう。友達にも信号を送ってくださいね。",
+  "share_btn": "リンクをシェア",
+  "ps_h": "Pre-save・カレンダー",
+  "ps_s": "Pre-saveしておくと、公開後すぐにライブラリへ保存されます。（デモ：実際のリンクエリア）",
+  "cal_g": "Googleカレンダーに追加",
+  "cal_ics": "カレンダーファイル(.ics)",
+  "ev_h": "チャレンジを投稿して、初ステージを見に行こう",
+  "ev_lead": "#BLUESIGNALChallenge の動画を投稿した方の中から抽選でショーケース招待券やサイン入りアルバムをプレゼント！（架空のイベント）",
+  "pz1": "ショーケース招待（1인 2매）",
+  "pz2": "全員サイン入りアルバム",
+  "pz3": "メンバーチョイス・デュエットリアクション動画",
+  "tk_p": "応募期間 D-6 ~ D+7 · 発表 D+10 · 場所は後日解禁<br>参加方法: チャレンジ動画の投稿 + ハッシュタグ + アカウント公開",
+  "sh_h": "友達にも信号を",
+  "sh_lead": "カムバック情報を共有してください。リンクからアクセスした友達も8秒チャレンジから見ることができます。",
+  "share_copy": "링크 복사",
+  "q1": "언제 공개되나요?",
+  "a1": "3月7日（金）18時（KST）、音源とミュージックビデオが同時に公開されます。",
+  "q2": "どこで聴けますか？",
+  "a2": "Melon・Genie・Spotify・Apple Music・YouTube Music・FLOなどの主要配信サイトで聴くことができます。Pre-saveしておくと公開直後にライブラリへ自動で入ります。",
+  "q3": "챌린지 구간은 어디인가요?",
+  "a3": "タイトル曲のサビ 8秒（1:02~1:10）です。チュートリアルをミラーモードで練習してみてください。",
+  "q4": "通知はどのように届きますか？",
+  "a4": "実際のサービスでは選択したチャンネルへ公開時刻に通知が届きます。本ページはポートフォリオ用デモのため、実際には配信されません。",
+  "q5": "海外からも見られますか？",
+  "a5": "はい。右上からEnglish・日本語に切り替えることができ、公開時刻は現地時間でカレンダーに追加されます。",
+  "q6": "個人情報は収集しますか？",
+  "a6": "いいえ。訪問・クリックなどの匿名アクセス統計（GA4・Amplitude）のみを測定し、お名前や連絡先は収集いたしません。",
+  "ft1": "LUMENは架空のアーティストであり、このページはマーケティングポートフォリオ用のサンプルです。",
+  "ft2": "計測・検証: Google Analytics 4 · Amplitude · A/Bテスト",
+  "ft3": "リアルタイム天気: Open-Meteo · 多言語対応: Gemini APIにて翻訳後確認",
+  "ex_h": "離れる前にたった8秒だけ 🚦",
+  "ex_s": "チュートリアルを一度見ておけば、公開日にすぐ真似できます。",
+  "ex_go": "8秒チャレンジを見る",
+  "ex_close": "大丈夫です",
+  "abA_title": "LUMEN<br><em>‘BLUE SIGNAL’</em>",
+  "abA_sub": "3月7일 금요일 저녁 6시, 3rd Mini Album 발매. 신호가 바뀌는 순간을 가장 먼저 만나세요.",
+  "abA_cta": "カムバック通知を受け取る",
+  "abA_cta2": "▶ コンセプトフィルムを見る",
+  "abB_cta2": "🚦 自分に合う信号メンバーを探す",
+  "abB_title": "通勤路の3分、<br><em>信号が変わる瞬間</em>",
+  "abB_sub": "이 후렴 하나면 버틴다. 8초 챌린지로 먼저 따라 해 보고, 3월 7일 6PM 공개 알림을 받아 두세요.",
+  "abB_cta": "8秒チャレンジ + 公開通知を受け取る",
+  "qz": [
+   [
+    "通勤路、信号機の前での私は？",
+    [
+     "走って渡る 🏃",
+     "次の信号を待つ 🧘",
+     "もう1曲音楽を聴く 🎧"
+    ]
+   ],
+   [
+    "雨の日の私は？",
+    [
+     "傘をささずに歩く 🌧",
+     "カフェに避難 ☕",
+     "窓の外を見ながらプレイリスト 🎶"
+    ]
+   ],
+   [
+    "8秒チャレンジで私のパートは？",
+    [
+     "チカチカ！手元の動き 👋",
+     "ジャンプターン 🌀",
+     "ラストポーズ 👉"
+    ]
+   ]
+  ],
+  "qz_res": "あなたにぴったりの信号メンバーは",
+  "qz_retry": "もう一度診断",
+  "qz_step": "質問",
+  "moods": [
+   [
+    "🚇 通勤路",
+    "09:27",
+    "遅刻3分前、心拍数とBPMがシンクロする楽曲"
+   ],
+   [
+    "🌧 雨の日",
+    "Umbrella Theory",
+    "同じ傘の下、距離30cm의歌"
+   ],
+   [
+    "🌙 エモい夜",
+    "Crosswalk (Acoustic)",
+    "ギター1本、歌声ひとつで魅せる最後の信号"
+   ],
+   [
+    "🏃 運動するとき",
+    "BLUE SIGNAL",
+    "サビの8秒ダンスも合わせれば発汗保証"
+   ],
+   [
+    "😮‍💨 迷ったとき",
+    "Red Light, Wait",
+    "渡ろうかどうしようか、その3秒のための歌"
+   ]
+  ],
+  "lylines": [
+   "信号が変われば、私だって変わる",
+   "赤信号の前の3秒も私のもの",
+   "同じ傘の下、30cmの距離",
+   "오늘은 뛰지 않아도 괜찮아"
+  ],
+  "lycolors": [
+   [
+    "💙 青信号",
+    "#4DD7FF"
+   ],
+   [
+    "❤️ 赤信号",
+    "#FF4D5E"
+   ],
+   [
+    "💛 黄信号",
+    "#FFD84D"
+   ],
+   [
+    "💜 歩行者信号",
+    "#B48DE0"
+   ]
+  ],
+  "poll": [
+   [
+    "🎤",
+    "カムバックショーケースライブ",
+    "첫 무대를 실시간으로"
+   ],
+   [
+    "🕺",
+    "メンバー別チャレンジ動画",
+    "4人それぞれの8秒"
+   ],
+   [
+    "🎬",
+    "MVビハインド",
+    "雨の撮影現場のエピソード"
+   ],
+   [
+    "📻",
+    "通勤ラジオライブ",
+    "朝8時、通勤時間を一緒に"
+   ]
+  ],
+  "poll_thanks": "投票完了！結果は D-1 に公開されます 🙌",
+  "toast_card": "カード画像を保存しました",
+  "toast_react": "応援メッセージを届けました",
+  "toast_copied": "リンクをコピーしました",
+  "toast_tag": "ハッシュタグをコピーしました",
+  "toast_plat": "デモページ — 実際のPre-saveリンクが入るエリアです",
+  "cd_days": "日",
+  "cd_hrs": "時間",
+  "cd_min": "分",
+  "cd_sec": "秒",
+  "wx_rain": "今のソウルは雨 — 今日みたいな日に聴くために作られた曲",
+  "wx_clear": "今のソウルの天気 — 退勤ルートに BLUE SIGNAL はいかがですか？",
+  "wx_fail": "天気を取得できませんでした",
+  "dstamp_pre": "D-",
+  "dstamp_day": "D-DAY",
+  "dstamp_post": "OUT NOW",
+  "share_text": "LUMEN ‘BLUE SIGNAL’ 3.7 6PM — 8秒チャレンジ一緒にやろう #BLUESIGNALChallenge",
+  "sch": [
+   [
+    "D-14",
+    "2.21",
+    "コンセプトフィルム・ムードShorts公開"
+   ],
+   [
+    "D-10",
+    "2.25",
+    "共感型Shorts「通勤路の3분」"
+   ],
+   [
+    "D-6",
+    "3.1",
+    "8秒チャレンジダンス先行公開"
+   ],
+   [
+    "D-DAY",
+    "3.7 6PM",
+    "音源・MV公開、カムバックライブ"
+   ],
+   [
+    "D+1",
+    "3.8",
+    "音楽番組初ステージ・チッケム"
+   ],
+   [
+    "D+7",
+    "3.14",
+    "ビハインド・チャレンジイベント発表"
+   ]
+  ],
+  "mem": [
+   [
+    "SEA",
+    "リーダー・メインボーカル",
+    "#4DD7FF",
+    "青信号",
+    "通勤路のイヤホンの中に響く最初のフレーズを担当しました。サビ直前の息を整える3秒が私のパートです。"
+   ],
+   [
+    "YUNA",
+    "メインダンサー",
+    "#FF4D5E",
+    "赤信号",
+    "8秒チャレンジの「信号チカチカ」の動きを作りました。立ち止まることもダンスになり得るということを見せたかったです。"
+   ],
+   [
+    "HARIN",
+    "ラッパー",
+    "#FFD84D",
+    "黄信号",
+    "迷いをラップに込めました。「渡ろうかどうしようか」という気持ちを一番早いビートに乗せて。"
+   ],
+   [
+    "IRO",
+    "マンネ・サブボーカル",
+    "#B48DE0",
+    "歩行者信号",
+    "ラストトラック「Crosswalk」のアコースティックバージョンを歌いました。ファンへ送る信号です。"
+   ]
+  ]
+ },
+ "_meta": {
+  "source": "ko",
+  "engine": "Gemini API (gemini-3.5-flash)",
+  "note": "machine translated at build time, reviewed"
+ }
+}
