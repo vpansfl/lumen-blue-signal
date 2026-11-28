@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#05080f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%9A%A6%3C/text%3E%3C/svg%3E">
 
-<script>window.TRACK={ga4:"G-PXR74J5302",amplitude:"1223503700850a576ed607b0c6aeafdc",experiment:"hero_entry_v1"};</script>
+<script>window.TRACK={ga4:"G-PXR74J5302",amplitude:"1223503700850a576ed607b0c6aeafdc",experiment:"hero_personalize_v1"};</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXR74J5302"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PXR74J5302',{send_page_view:false});</script>
 <script src="https://cdn.amplitude.com/script/1223503700850a576ed607b0c6aeafdc.js"></script>
@@ -69,6 +69,7 @@ nav.menu a{text-decoration:none;transition:color .2s}nav.menu a:hover,nav.menu a
 #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0;transition:opacity 2s}
 #rain.on{opacity:1}
 .hero .in{position:relative;z-index:2;width:100%;padding:60px 0 56px}
+.pchip{display:none;align-items:center;gap:8px;margin-bottom:16px;background:rgba(77,215,255,.14);border:1px solid #4dd7ff66;color:#bff1ff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;backdrop-filter:blur(8px)}
 .kick{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 "Noto Sans KR";letter-spacing:.32em;color:var(--neon)}
 .kick:before{content:"";width:28px;height:1px;background:var(--neon)}
 .hero h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(40px,7.4vw,96px);line-height:1.06;letter-spacing:-.03em;margin:18px 0 18px;max-width:11em}
@@ -311,6 +312,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 120px;color:var(--muted);
   <video class="bg" id="heroBg" src="media/hero_loop.mp4" poster="media/kpop_teaser_thumb.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <canvas id="rain" aria-hidden="true"></canvas>
   <div class="in"><div class="wrap">
+    <div class="pchip rv" id="pchip"></div>
     <div class="kick rv">LUMEN · 3RD MINI ALBUM</div>
     <h1 class="rv d1" id="h-title"></h1>
     <p class="sub rv d2" id="h-sub"></p>
@@ -541,7 +543,7 @@ document.querySelectorAll("[data-i18n]").forEach(e => { I18N.ko[e.dataset.i18n] 
 const KO_EXTRA = {
   abA_title: "LUMEN<br><em>‘BLUE SIGNAL’</em>",
   abA_sub: "3월 7일 금요일 저녁 6시, 3rd Mini Album 발매. 신호가 바뀌는 순간을 가장 먼저 만나세요.",
-  abA_cta: "컴백 알림 받기", abA_cta2: "▶ 콘셉트 필름 보기", abB_cta2: "🚦 나와 맞는 신호 멤버 찾기",
+  abA_cta: "컴백 알림 받기", abA_cta2: "▶ 콘셉트 필름 보기", abB_cta2: "🚦 나와 맞는 신호 멤버 찾기", cta2_challenge: "🕺 8초 챌린지 바로 배우기", p_welcome: "다시 와 주셨네요 💙 공개까지 D-{d}", p_local: "🌏 내 시간으로 {t} 공개",
   abB_title: "출근길 3분,<br><em>신호가 바뀌는 순간</em>",
   abB_sub: "이 후렴 하나면 버틴다. 8초 챌린지로 먼저 따라 해 보고, 3월 7일 6PM 공개 알림을 받아 두세요.",
   abB_cta: "8초 챌린지 + 공개 알림 받기",
@@ -571,33 +573,44 @@ function applyLang(l) {
   renderAB(); renderMembers(); renderSchedule(); renderCountdown(); renderWeather(); renderXShare(); renderQuiz(); renderMoods(); renderLyric(); renderPoll(); renderReact();
 }
 
-/* ================= A/B ================= */
-const EXP = TRACK.experiment;
-function getVariant() {
-  const q = new URLSearchParams(location.search).get("v");
-  if (q === "A" || q === "B") return q;
-  try { const s = localStorage.getItem("ab_" + EXP); if (s === "A" || s === "B") return s; } catch (e) {}
-  const v = Math.random() < 0.5 ? "A" : "B";
-  try { localStorage.setItem("ab_" + EXP, v); } catch (e) {}
-  return v;
-}
-const VARIANT = getVariant();
 /* ================= segments ================= */
+const EXP = TRACK.experiment;
 const VISIT = (() => { try { const n = +(localStorage.getItem("visits") || 0) + 1; localStorage.setItem("visits", n); return n > 1 ? "returning" : "new"; } catch (e) { return "new"; } })();
 const SEG = (() => {
   const q = new URLSearchParams(location.search), src = (q.get("utm_source") || "").toLowerCase(), ref = document.referrer;
+  const forced = q.get("seg"); if (["nonfan_new", "light_fan", "core_fan", "global"].includes(forced)) return forced;
   const nl = (q.get("lang") || navigator.language || "ko").slice(0, 2);
   if (nl === "en" || nl === "ja" || /global|intl/.test(src)) return "global";
   if (/weverse|fancafe|share|kakao_ch|community/.test(src) || (VISIT === "returning" && !src)) return "core_fan";
   if (/naver|google|blog|search/.test(src) || /naver\.com|google\./.test(ref)) return "light_fan";
   return "nonfan_new";
 })();
+/* ================= hero personalization + 10% holdout =================
+   personalized (90%): nonfan_new → B(퀴즈) · light_fan → B(챌린지) · core_fan → A(+재방문 인사) · global → A(+현지 시각)
+   holdout (10%): segment 무시하고 A/B 50:50 → 개인화가 실제로 더 나은지 비교하는 대조군 */
+const RULES = { nonfan_new: ["B", "quiz"], light_fan: ["B", "challenge"], core_fan: ["A", "welcome"], global: ["A", "localtime"] };
+const GROUP = (() => {
+  const q = new URLSearchParams(location.search).get("v"); if (q === "A" || q === "B") return "forced";
+  try { const g = localStorage.getItem("grp_" + EXP); if (g === "holdout" || g === "personalized") return g; } catch (e) {}
+  const g = Math.random() < 0.1 ? "holdout" : "personalized"; try { localStorage.setItem("grp_" + EXP, g); } catch (e) {} return g;
+})();
+const [VARIANT, RULE] = (() => {
+  const q = new URLSearchParams(location.search).get("v");
+  if (q === "A" || q === "B") return [q, RULES[SEG][0] === q ? RULES[SEG][1] : (q === "A" ? "film" : "quiz")];
+  if (GROUP === "holdout") { let v; try { v = localStorage.getItem("ab_" + EXP); } catch (e) {} if (v !== "A" && v !== "B") { v = Math.random() < .5 ? "A" : "B"; try { localStorage.setItem("ab_" + EXP, v); } catch (e) {} } return [v, v === "A" ? "film" : "quiz"]; }
+  return RULES[SEG];
+})();
 function renderAB() {
   document.getElementById("h-title").innerHTML = T("ab" + VARIANT + "_title");
-  document.getElementById("h-sub").textContent = T("ab" + VARIANT + "_sub");
+  let sub = T("ab" + VARIANT + "_sub");
   document.getElementById("h-cta").textContent = T("ab" + VARIANT + "_cta");
-  document.getElementById("exp-label").textContent = "(" + EXP + " · " + VARIANT + " · " + SEG + ")";
-  const c2 = document.getElementById("h-cta2"); c2.textContent = T("ab" + VARIANT + "_cta2"); c2.setAttribute("href", VARIANT === "A" ? "#film" : "#quiz");
+  const c2 = document.getElementById("h-cta2"), map = { film: ["abA_cta2", "#film"], quiz: ["abB_cta2", "#quiz"], challenge: ["cta2_challenge", "#challenge"], welcome: ["abA_cta2", "#film"], localtime: ["abA_cta2", "#film"] }[RULE];
+  c2.textContent = T(map[0]); c2.setAttribute("href", map[1]);
+  const chip = document.getElementById("pchip"); chip.style.display = "none";
+  if (RULE === "welcome") { const dd = Math.max(0, Math.ceil((RELEASE - new Date()) / 86400000)); chip.textContent = T("p_welcome").replace("{d}", dd); chip.style.display = "inline-flex"; }
+  if (RULE === "localtime") { let lt = ""; try { lt = new Intl.DateTimeFormat(LANG === "ja" ? "ja-JP" : LANG === "en" ? "en-US" : "ko-KR", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(RELEASE); } catch (e) {} chip.textContent = T("p_local").replace("{t}", lt); chip.style.display = "inline-flex"; }
+  document.getElementById("h-sub").textContent = sub;
+  document.getElementById("exp-label").textContent = "(" + EXP + " · " + GROUP + " · hero " + VARIANT + " · " + SEG + ")";
 }
 
 /* ================= tracking ================= */
@@ -608,13 +621,13 @@ let ampReady = false;
 try {
   if (window.amplitude) {
     window.amplitude.init(TRACK.amplitude, { autocapture: { pageViews: false, sessions: true, formInteractions: false, fileDownloads: false, elementInteractions: false } });
-    window.amplitude.identify(new window.amplitude.Identify().set("exp_" + EXP, VARIANT).set("segment", SEG).set("visit_type", VISIT));
+    window.amplitude.identify(new window.amplitude.Identify().set("exp_" + EXP, GROUP + ":" + VARIANT).set("exp_group", GROUP).set("segment", SEG).set("visit_type", VISIT));
     ampReady = true;
   }
 } catch (e) {}
-if (window.gtag) gtag("set", "user_properties", { ["exp_" + EXP]: VARIANT, segment: SEG, visit_type: VISIT });
+if (window.gtag) gtag("set", "user_properties", { exp_group: GROUP, hero_variant: VARIANT, segment: SEG, visit_type: VISIT });
 function track(name, props = {}) {
-  const p = Object.assign({ experiment: EXP, variant: VARIANT, segment: SEG, lang: LANG }, UTM, props);
+  const p = Object.assign({ experiment: EXP, exp_group: GROUP, variant: VARIANT, hero_rule: RULE, segment: SEG, lang: LANG }, UTM, props);
   try { if (window.gtag) gtag("event", name, p); } catch (e) {}
   try { if (ampReady) window.amplitude.track(name, p); } catch (e) {}
   if (DEBUG) { const d = document.createElement("div"); d.innerHTML = "<b>" + name + "</b> "; d.appendChild(document.createTextNode(JSON.stringify(props))); dbg.prepend(d); }
@@ -941,7 +954,7 @@ async function shareNow(where) {
   try { const j = await (await fetch("i18n.json", { cache: "no-cache" })).json(); Object.assign(I18N, j); } catch (e) {}
   applyLang(want);
   track("page_view", { page_title: document.title, page_location: SHARE_URL, referrer: document.referrer || "(direct)" });
-  track("experiment_exposure", { segment: SEG, visit: VISIT });
+  track("experiment_exposure", { segment: SEG, visit: VISIT, exp_group: GROUP, hero: VARIANT, rule: RULE });
 })();
 if (window.innerWidth < 900) document.getElementById("faqgrid").style.gridTemplateColumns = "minmax(0,1fr)";
 </script>

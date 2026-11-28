@@ -285,7 +285,10 @@
     "Walk Signal",
     "I sang the acoustic version of the last track 'Crosswalk'. It's my signal to our fans."
    ]
-  ]
+  ],
+  "cta2_challenge": "🕺 Learn the 8-sec challenge now",
+  "p_welcome": "Welcome back 💙 D-{d} until release",
+  "p_local": "🌏 Out at {t} your time"
  },
  "ja": {
   "demo": "架空アーティスト・ポートフォリオ用デモページ — 実際の通知・事前保存は機能せず、個人情報は収集しません",
@@ -573,7 +576,10 @@
     "歩行者信号",
     "ラストトラック「Crosswalk」のアコースティックバージョンを歌いました。ファンへ送る信号です。"
    ]
-  ]
+  ],
+  "cta2_challenge": "🕺 8秒チャレンジをすぐ覚える",
+  "p_welcome": "おかえりなさい 💙 公開までD-{d}",
+  "p_local": "🌏 あなたの時間で {t} 公開"
  },
  "_meta": {
   "source": "ko",
