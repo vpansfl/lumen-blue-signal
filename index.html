@@ -69,7 +69,12 @@ nav.menu a{text-decoration:none;transition:color .2s}nav.menu a:hover,nav.menu a
 #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0;transition:opacity 2s}
 #rain.on{opacity:1}
 .hero .in{position:relative;z-index:2;width:100%;padding:60px 0 56px}
-.pchip{display:none;align-items:center;gap:10px;margin-bottom:20px;background:rgba(77,215,255,.16);border:1px solid #4dd7ff88;color:#e6f9ff;border-radius:999px;padding:12px 22px;font-size:clamp(17px,2vw,22px);font-weight:900;letter-spacing:-.01em;backdrop-filter:blur(8px);box-shadow:0 0 30px #4dd7ff33}
+.pchip{display:none;align-items:stretch;background:rgba(8,14,28,.62);border:1px solid #2b3f66;border-radius:16px;overflow:hidden;backdrop-filter:blur(10px);max-width:440px}
+.pchip .pl{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 18px;border-left:3px solid var(--neon)}
+.pchip .pk{font:700 11px/1 "Noto Sans KR";letter-spacing:.28em;color:var(--neon)}
+.pchip .pv{font-size:16px;font-weight:700;color:#e6f0ff;line-height:1.35}
+.pchip .pd{display:flex;align-items:center;padding:0 20px;border-left:1px solid #2b3f66;font:400 44px/1 "Bebas Neue";letter-spacing:.03em;color:#fff;white-space:nowrap;background:linear-gradient(180deg,rgba(77,215,255,.12),transparent)}
+.pchip .pd.sm{font-size:28px}
 .kick{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 "Noto Sans KR";letter-spacing:.32em;color:var(--neon)}
 .kick:before{content:"";width:28px;height:1px;background:var(--neon)}
 .hero h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(40px,7.4vw,96px);line-height:1.06;letter-spacing:-.03em;margin:18px 0 18px;max-width:11em}
@@ -312,12 +317,12 @@ footer{border-top:1px solid var(--line);padding:50px 0 120px;color:var(--muted);
   <video class="bg" id="heroBg" src="media/hero_loop.mp4" poster="media/kpop_teaser_thumb.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <canvas id="rain" aria-hidden="true"></canvas>
   <div class="in"><div class="wrap">
-    <div class="pchip rv" id="pchip"></div>
     <div class="kick rv">LUMEN · 3RD MINI ALBUM</div>
     <h1 class="rv d1" id="h-title"></h1>
     <p class="sub rv d2" id="h-sub"></p>
     <div class="ctas rv d3"><button class="btn pri" data-cta="hero" id="h-cta"></button><a class="btn ghost" id="h-cta2" href="#film" data-track="hero_secondary"></a></div>
     <div class="hero-meta rv d4">
+      <div class="pchip" id="pchip"><div class="pl"><span class="pk"></span><span class="pv"></span></div><div class="pd"></div></div>
       <div class="cd" id="cd"></div>
       <div class="wx" id="wx"><span class="bebas" style="font-size:12px;letter-spacing:.2em;color:var(--muted)">SEOUL</span><div><b>…</b><small data-i18n="wx_loading">서울 날씨 불러오는 중</small></div></div>
     </div>
@@ -543,7 +548,7 @@ document.querySelectorAll("[data-i18n]").forEach(e => { I18N.ko[e.dataset.i18n] 
 const KO_EXTRA = {
   abA_title: "LUMEN<br><em>‘BLUE SIGNAL’</em>",
   abA_sub: "3월 7일 금요일 저녁 6시, 3rd Mini Album 발매. 신호가 바뀌는 순간을 가장 먼저 만나세요.",
-  abA_cta: "컴백 알림 받기", abA_cta2: "▶ 콘셉트 필름 보기", abB_cta2: "🚦 나와 맞는 신호 멤버 찾기", cta2_challenge: "🕺 8초 챌린지 바로 배우기", p_welcome: "다시 와 주셨네요 💙 공개까지 D-{d}", p_local: "🌏 내 시간으로 {t} 공개",
+  abA_cta: "컴백 알림 받기", abA_cta2: "▶ 콘셉트 필름 보기", abB_cta2: "🚦 나와 맞는 신호 멤버 찾기", cta2_challenge: "🕺 8초 챌린지 바로 배우기", p_welcome: "다시 와 주셨네요 💙 공개까지 남은 날", p_local: "🌏 내 시간 기준 공개 시각",
   abB_title: "출근길 3분,<br><em>신호가 바뀌는 순간</em>",
   abB_sub: "이 후렴 하나면 버틴다. 8초 챌린지로 먼저 따라 해 보고, 3월 7일 6PM 공개 알림을 받아 두세요.",
   abB_cta: "8초 챌린지 + 공개 알림 받기",
@@ -607,8 +612,9 @@ function renderAB() {
   const c2 = document.getElementById("h-cta2"), map = { film: ["abA_cta2", "#film"], quiz: ["abB_cta2", "#quiz"], challenge: ["cta2_challenge", "#challenge"], welcome: ["abA_cta2", "#film"], localtime: ["abA_cta2", "#film"] }[RULE];
   c2.textContent = T(map[0]); c2.setAttribute("href", map[1]);
   const chip = document.getElementById("pchip"); chip.style.display = "none";
-  if (RULE === "welcome") { const dd = Math.max(0, Math.ceil((RELEASE - new Date()) / 86400000)); chip.textContent = T("p_welcome").replace("{d}", dd); chip.style.display = "inline-flex"; }
-  if (RULE === "localtime") { let lt = ""; try { lt = new Intl.DateTimeFormat(LANG === "ja" ? "ja-JP" : LANG === "en" ? "en-US" : "ko-KR", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(RELEASE); } catch (e) {} chip.textContent = T("p_local").replace("{t}", lt); chip.style.display = "inline-flex"; }
+  const setChip = (k, v, d, small) => { chip.querySelector(".pk").textContent = k; chip.querySelector(".pv").textContent = v; const pd = chip.querySelector(".pd"); pd.textContent = d; pd.classList.toggle("sm", !!small); chip.style.display = "flex"; };
+  if (RULE === "welcome") { const dd = Math.max(0, Math.ceil((RELEASE - new Date()) / 86400000)); setChip("WELCOME BACK", T("p_welcome"), "D-" + dd); }
+  if (RULE === "localtime") { let lt = ""; try { lt = new Intl.DateTimeFormat(LANG === "ja" ? "ja-JP" : LANG === "en" ? "en-US" : "ko-KR", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(RELEASE); } catch (e) {} setChip("YOUR LOCAL TIME", T("p_local"), lt, true); }
   document.getElementById("h-sub").textContent = sub;
   document.getElementById("exp-label").textContent = "(" + EXP + " · " + GROUP + " · hero " + VARIANT + " · " + SEG + ")";
 }
